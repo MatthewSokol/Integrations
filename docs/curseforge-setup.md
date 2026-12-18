@@ -2,7 +2,7 @@
 
 ## 1 Create the project (your account)
 
-CurseForge > Create Project > World of Warcraft > Addon. Then send me the **Project ID** so I can add `## X-Curse-Project-ID` to the TOC. The project can stay unpublished until the first Beta.
+CurseForge > Create Project > World of Warcraft > Addon. Done: project ID **1885182**, now in the TOC. The project can stay unpublished until the first Beta.
 
 | Field | Value |
 | --- | --- |
@@ -14,7 +14,7 @@ CurseForge > Create Project > World of Warcraft > Addon. Then send me the **Proj
 | 1.6 Other categories | none |
 | 1.7 License | MIT |
 | 1.8 Description | Paste `README.md` from "# Integrations" down (screenshots come later) |
-| 1.9 Logo | `docs/icon.png` for now, or the ChatGPT one below |
+| 1.9 Logo | `docs/icon.png` (400x400, from `docs/icon-source.png`) |
 
 ## 2 Icon prompt for ChatGPT
 
@@ -28,7 +28,7 @@ Background: a dark charcoal-brown round badge with a thin bronze rim, on a fully
 Output: 1024x1024 PNG with an alpha channel, square, no drop shadow outside the badge.
 ```
 
-Send me the PNG and I'll make the 64x64 `Icon.tga` the game uses from it, and a 400x400 logo for CurseForge.
+Done: `Integrations/Icon.tga` (64x64) and `docs/icon.png` (400x400) come from `docs/icon-source.png`.
 
 ## 3 Later
 

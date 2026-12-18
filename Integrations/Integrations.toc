@@ -8,6 +8,7 @@
 ## IconTexture: Interface\AddOns\Integrations\Icon
 ## AddonCompartmentFunc: Integrations_OnAddonCompartmentClick
 ## Category: Miscellaneous
+## X-Curse-Project-ID: 1885182
 ## X-License: MIT
 
 Core.lua
