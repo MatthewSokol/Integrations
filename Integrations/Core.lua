@@ -1,5 +1,6 @@
 -- Integrations: one window for your bridge addons (small addons that connect two others, titled
--- "Bridge: A<>B"). It lists the bridges you have, gives each loaded one a tab with its own Options page,
+-- "Integration: A + B", or the older "Bridge: A<>B"). It lists the bridges you have, gives each loaded
+-- one a tab with its own Options page,
 -- and recommends bridges from its library (Library.lua) by the addons you have installed. It never
 -- changes another addon: it borrows a bridge's Options page while its tab is open and hands it back (UI.lua).
 local ADDON, ns = ...
@@ -7,8 +8,17 @@ local IG = {}
 _G.Integrations = IG
 ns.IG = IG
 
-ns.NAME, ns.PREFIX = "Integrations", "Bridge: "
-local PREFIX = ns.PREFIX
+ns.NAME, ns.PREFIX = "Integrations", "Integration: "
+-- Title prefixes a bridge may use: the current one, then the older "Bridge: ", which still works.
+ns.PREFIXES = { "Integration: ", "Bridge: " }
+
+-- The title without its bridge prefix, or nil when it isn't a bridge title.
+function ns.Short(title)
+  if type(title) ~= "string" then return nil end
+  for _, p in ipairs(ns.PREFIXES) do
+    if title:sub(1, #p) == p then return title:sub(#p + 1) end
+  end
+end
 
 local A = C_AddOns or {}
 local GetNumAddOns = A.GetNumAddOns or GetNumAddOns
@@ -63,14 +73,14 @@ end
 
 ---------------------------------------------------------------------------------------------------
 -- Borrowing the bridges' Options pages. Each bridge registers its page at PLAYER_LOGIN, named after its
--- TOC title; these post-hooks (no taint: nothing is replaced) note the frame of every "Bridge: ..." page.
+-- TOC title; these post-hooks (no taint: nothing is replaced) note the frame of every bridge page.
 
 local pages = {} -- [title] = frame
 ns.pages = pages
 
 local function Capture(frame, name)
   name = type(name) == "string" and name or (type(frame) == "table" and frame.name)
-  if type(frame) == "table" and type(name) == "string" and name:sub(1, #PREFIX) == PREFIX then
+  if type(frame) == "table" and ns.Short(name) then
     pages[name] = frame
     ns.Log("verbose", "found the Options page of %s, for its tab.", name)
   end
@@ -136,13 +146,16 @@ function ns.StatusText(m)
 end
 
 ---------------------------------------------------------------------------------------------------
--- Bridges: the library's, plus any installed addon titled "Bridge: ..." (its ## X-Bridge field names the
+-- Bridges: the library's, plus any installed addon with a bridge title (its ## X-Bridge field names the
 -- folders it connects). Each: { folder, title, short, mods = { mod, mod }, cmd, url, about, installed,
 -- loaded, reason, version, icon, seen }. The demo tour swaps in its own list (ns.demo.Bridges).
 
--- The two names in "Bridge: A<>B".
+-- The two names in "Integration: A + B" (or "Bridge: A<>B").
 local function Sides(title)
-  return title:sub(#PREFIX + 1):match("^(.-)%s*<>%s*(.-)$")
+  local rest = ns.Short(title) or ""
+  local a, b = rest:match("^(.-)%s+%+%s+(.-)$")
+  if a then return a, b end
+  return rest:match("^(.-)%s*<>%s*(.-)$")
 end
 
 -- A mod the library doesn't know, from a bridge's X-Bridge folder (or its title's side, when it has none).
@@ -170,7 +183,7 @@ function IG.Bridges()
   if ns.demo then return ns.demo.Bridges() end
   local list, byFolder = {}, {}
   for _, k in ipairs(ns.LIBRARY) do
-    local b = { folder = k.folder, title = k.title, short = k.title:sub(#PREFIX + 1), cmd = k.cmd, url = k.url,
+    local b = { folder = k.folder, title = k.title, short = ns.Short(k.title) or k.title, cmd = k.cmd, url = k.url,
       about = k.about, mods = {} }
     for i, key in ipairs(k.mods) do b.mods[i] = ns.MODS[key] end
     list[#list + 1], byFolder[k.folder] = b, b
@@ -178,10 +191,10 @@ function IG.Bridges()
   for i = 1, (GetNumAddOns and GetNumAddOns() or 0) do
     local folder = (GetAddOnInfo(i))
     local title = folder and ns.Info(folder)
-    if title and folder ~= ADDON and not byFolder[folder] and title:sub(1, #PREFIX) == PREFIX then
+    if title and folder ~= ADDON and not byFolder[folder] and ns.Short(title) then
       local a, b = Sides(title)
       local f1, f2 = (ns.Meta(folder, "X-Bridge") or ""):match("^%s*([^,%s]+)%s*,%s*([^,%s]+)")
-      local entry = { folder = folder, title = title, short = title:sub(#PREFIX + 1),
+      local entry = { folder = folder, title = title, short = ns.Short(title),
         about = ns.Meta(folder, "Notes"), url = ns.Meta(folder, "X-Website"),
         mods = { ns.ModByFolder(f1) or UnknownMod(f1, a), ns.ModByFolder(f2) or UnknownMod(f2, b) } }
       list[#list + 1], byFolder[folder] = entry, entry

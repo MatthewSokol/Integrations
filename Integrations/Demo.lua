@@ -38,9 +38,9 @@ local function BuildBridges(now)
   local list = {}
   for _, f in ipairs(FAKE) do
     local a, b = MODS[f.a], MODS[f.b]
-    local title = ("Bridge: %s<>%s"):format(a.name, b.name)
+    local title = ("Integration: %s + %s"):format(a.name, b.name)
     list[#list + 1] = {
-      folder = "Demo_" .. f.a .. "_" .. f.b, title = title, short = title:sub(#ns.PREFIX + 1), demo = true,
+      folder = "Demo_" .. f.a .. "_" .. f.b, title = title, short = ns.Short(title), demo = true,
       about = f.about, mods = { a, b }, state = { State(a), State(b) },
       installed = f.state ~= nil, loaded = f.state == "loaded", reason = f.state ~= "loaded" and f.state or nil,
       version = f.version, seen = f.version and { version = f.version, at = now - f.ago * DAY },
@@ -72,7 +72,7 @@ local STEPS = {
     CloseLink()
     IG.Open("overview")
     Say("This is the Overview: the bridges you have, the two addons each one connects, and whether those are loaded.",
-      "Here Hearthbook<>Pantry is installed but disabled, so it gets no tab.")
+      "Here Hearthbook + Pantry is installed but disabled, so it gets no tab.")
   end },
   { key = "tabs", name = "One tab per bridge", run = function()
     CloseLink()

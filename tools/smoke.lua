@@ -58,12 +58,12 @@ UIParent = New("Frame", "UIParent")
 
 
 ---------------------------------------------------------------------------------------------------
--- Addons, settings, misc. Made-up third-party bridge: Bridge: Foo<>Bar.
+-- Addons, settings, misc. Made-up third-party bridge with the older title: Bridge: Foo<>Bar.
 
 -- { folder, title, loadable, reason, version, meta }
 local ADDONS = {
   { "Integrations", "Integrations", true, nil, "v0.1.0" },
-  { "Bridge_AltStable_TalentsForever", "Bridge: AltStable<>Talents Forever", true, nil, "v0.2.0",
+  { "Bridge_AltStable_TalentsForever", "Integration: AltStable + Talents Forever", true, nil, "v0.2.0",
     { ["X-Bridge"] = "AltStable, TalentsForeverBook", ["X-Bridge-Command"] = "/astf" } },
   { "AltStable", "AltStable Forever edition", true, nil, "v1.25.0" },
   { "TalentsForeverBook", "|cffffd75eTalents Forever|r", true, nil, "0.38" },
@@ -144,7 +144,7 @@ ok(ns.freshInstall and IntegrationsDB and IntegrationsDB.loginTips == true, "fre
 ok(ns.ChatLevel() == "off", "chat logging starts at off")
 -- The AltStable bridge registers its Options page at PLAYER_LOGIN, like the real one; Foo<>Bar is disabled.
 local page = CreateFrame("Frame")
-page.name = "Bridge: AltStable<>Talents Forever"
+page.name = "Integration: AltStable + Talents Forever"
 Settings.RegisterAddOnCategory(Settings.RegisterCanvasLayoutCategory(page, page.name))
 page:Hide()
 local function BridgeCmd(msg) BridgeCmd.last = msg end
@@ -153,7 +153,7 @@ Fire("PLAYER_LOGIN")
 Fire("PLAYER_ENTERING_WORLD")
 
 local IG = Integrations
-ok(IG and ns.pages["Bridge: AltStable<>Talents Forever"] == page, "captures a bridge's Options page")
+ok(IG and ns.pages["Integration: AltStable + Talents Forever"] == page, "captures a bridge's Options page")
 ok(#categories == 2 and categories[2].name == "Integrations", "registers its own Options page")
 ok(ns.WhatsNewPopup() and ns.WhatsNewPopup():IsShown(), "fresh install shows the welcome popup")
 ns.WhatsNewPopup():Hide()
@@ -178,7 +178,7 @@ ready = ns.Recommendations()
 ok(#ready == 1 and ready[1].bridge.folder == "Bridge_AltStable_TalentsForever", "ready: both addons, no bridge")
 printed = {}
 ns.TellNewMatches()
-ok(Printed("You have AltStable and Talents Forever: Bridge: AltStable<>Talents Forever connects them"), "login tip for a new match")
+ok(Printed("You have AltStable and Talents Forever: Integration: AltStable %+ Talents Forever connects them"), "login tip for a new match")
 printed = {}
 ns.TellNewMatches()
 ok(not Printed("connects them"), "the login tip shows once per bridge")
@@ -197,12 +197,12 @@ local shownBlocks = 0
 for _, b in ipairs(ns.recommended.blocks) do if b:IsShown() then shownBlocks = shownBlocks + 1 end end
 ok(shownBlocks == 2, "Recommended: an empty Ready note and one Worth exploring block")
 local blk = ns.recommended.blocks[2]
-ok(blk.head:GetText():find("You have Skillet: try SkillUp Forever, with Bridge: Skillet<>SkillUp Forever"), "Worth exploring headline names the addon and the bridge")
+ok(blk.head:GetText():find("You have Skillet: try SkillUp Forever, with Integration: Skillet %+ SkillUp Forever"), "Worth exploring headline names the addon and the bridge")
 ok(blk.get1:IsShown() and blk.get2:IsShown(), "two Get buttons: the addon and the bridge")
 blk.get1:Click()
 ok(ns.LinkPopup():IsShown() and ns.LinkPopup().box:GetText() == "https://www.curseforge.com/wow/addons/skillup-forever", "Get shows the addon's CurseForge link")
 blk.get2:Click()
-ok(ns.LinkPopup().box:GetText():find("^https://www%.curseforge%.com/wow/search%?search=Bridge%%3A%%20Skillet"), "an unpublished bridge gets a CurseForge search")
+ok(ns.LinkPopup().box:GetText():find("^https://www%.curseforge%.com/wow/search%?search=Integration%%3A%%20Skillet%%20%%2B%%20SkillUp"), "an unpublished bridge gets a CurseForge search")
 ns.LinkPopup():Hide()
 SlashCmdList.INTEGRATIONS("astf")
 win:Hide()
@@ -219,14 +219,14 @@ SlashCmdList.INTEGRATIONS("log basic")
 ok(IntegrationsDB.chatLog == "basic", "/intg log basic saves the choice")
 printed = {}
 SlashCmdList.INTEGRATIONS("status")
-ok(Printed("Bridge: AltStable<>Talents Forever") and Printed("1 worth exploring"), "/intg status lists bridges and recommendations")
+ok(Printed("Integration: AltStable %+ Talents Forever") and Printed("1 worth exploring"), "/intg status lists bridges and recommendations")
 
 -- The demo tour
 local before = IntegrationsDB.chatLog
 SlashCmdList.INTEGRATIONS("demo")
 ok(ns.demo and ns.markers[1]:IsShown(), "demo starts, DEMO marker shown")
 local r2, e2 = ns.Recommendations()
-ok(#r2 == 1 and #e2 == 1 and r2[1].bridge.title == "Bridge: Ledger<>Coinpurse", "demo: made-up recommendations")
+ok(#r2 == 1 and #e2 == 1 and r2[1].bridge.title == "Integration: Ledger + Coinpurse", "demo: made-up recommendations")
 for i = 2, #ns.Demo.STEPS do SlashCmdList.INTEGRATIONS("demo next") end
 ok(ns.demo.step == #ns.Demo.STEPS, "demo: every step runs")
 SlashCmdList.INTEGRATIONS("demo tabs")
@@ -240,7 +240,7 @@ ok(not ns.markers[1]:IsShown(), "demo off hides the marker")
 -- The library itself: every row names known addons, links only to CurseForge, and has a Bridge: title.
 local libOk, seenFolder = true, {}
 for _, k in ipairs(ns.LIBRARY) do
-  if seenFolder[k.folder] or not k.title:find("^Bridge: .+<>.+$") or #k.mods ~= 2 or not k.about then libOk = false end
+  if seenFolder[k.folder] or not k.title:find("^Integration: .+ %+ .+$") or #k.mods ~= 2 or not k.about then libOk = false end
   seenFolder[k.folder] = true
   for _, key in ipairs(k.mods) do if not ns.MODS[key] then libOk = false end end
   if k.url and not k.url:find("^https://www%.curseforge%.com/wow/addons/[%w%-]+$") then libOk = false end
@@ -248,7 +248,10 @@ end
 for _, m in pairs(ns.MODS) do
   if not (m.name and m.folders[1] and m.url and m.url:find("^https://www%.curseforge%.com/wow/addons/[%w%-]+$")) then libOk = false end
 end
-ok(libOk, "library: known addons, CurseForge links, Bridge: A<>B titles")
+ok(libOk, "library: known addons, CurseForge links, Integration: A + B titles")
+local fooA, fooB
+for _, b in ipairs(IG.Bridges()) do if b.folder == "Bridge_Foo_Bar" then fooA, fooB = b.mods[1].name, b.short end end
+ok(fooB == "Foo<>Bar" and ns.Short("Integration: A + B") == "A + B" and ns.Short("Other") == nil, "older Bridge: titles still count")
 
 RESULT = table.concat(out, "\n")
 FAILURES = failures

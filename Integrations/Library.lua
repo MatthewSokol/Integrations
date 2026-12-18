@@ -2,7 +2,7 @@
 -- bridges from it by what's installed (ns.Recommendations). Only WoW Forever addons belong here, since
 -- that's the client Integrations runs on. To add a bridge: its two addons in MODS (key, name, every folder
 -- it has shipped under, its CurseForge page), then a LIBRARY row. tools/test.js checks every row.
--- A bridge that isn't listed is still found once installed, by its "Bridge: A<>B" title (Core.lua).
+-- A bridge that isn't listed is still found once installed, by its "Integration: A + B" title (Core.lua).
 local ADDON, ns = ...
 
 ns.MODS = {
@@ -19,10 +19,10 @@ for key, mod in pairs(ns.MODS) do mod.key = key end
 
 -- url: the bridge's CurseForge page, or nil while it isn't published (the link button then says so).
 ns.LIBRARY = {
-  { folder = "Bridge_AltStable_TalentsForever", title = "Bridge: AltStable<>Talents Forever",
+  { folder = "Bridge_AltStable_TalentsForever", title = "Integration: AltStable + Talents Forever",
     mods = { "AltStable", "TalentsForever" }, cmd = "/astf", url = nil,
     about = "Shows each alt's Talents Forever plan in AltStable: on plan or not, the next talent, and a click to open the plan." },
-  { folder = "Bridge_Skillet_SkillUpForever", title = "Bridge: Skillet<>SkillUp Forever",
+  { folder = "Bridge_Skillet_SkillUpForever", title = "Integration: Skillet + SkillUp Forever",
     mods = { "Skillet", "SkillUpForever" }, cmd = "/sksf", url = nil,
     about = "Keeps you in Skillet while using SkillUp Forever: its route and shopping list as Skillet tabs." },
 }

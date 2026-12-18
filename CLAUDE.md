@@ -2,7 +2,7 @@
 
 Players see it as **Integrations** (`/intg`, `/integrations`). Internal names: folder `Integrations`, global `Integrations` (the public API: `Integrations.Open(key)`), saved variables `IntegrationsDB`, slash key `INTEGRATIONS`, binding header `INTEGRATIONS`.
 
-WoW **Forever** addon (interface 16001): the hub for bridge addons (`Bridge: A<>B`), modelled on the Standing Orders hub (`C:\Users\Matt\code\StandingOrders`), whose page-borrowing it shares. The addon lives in `Integrations/`; `README.md` documents it, including the pattern bridges follow.
+WoW **Forever** addon (interface 16001): the hub for bridge addons (`Integration: A + B`; the older `Bridge: A<>B` still counts), modelled on the Standing Orders hub (`C:\Users\Matt\code\StandingOrders`), whose page-borrowing it shares. The addon lives in `Integrations/`; `README.md` documents it, including the pattern bridges follow.
 
 The user's own bridges: `C:\Users\Matt\code\Bridge-AltStable-TalentsForever` (`/astf`) and `C:\Users\Matt\code\Bridge-Skillet-SkillUpForever` (`/sksf`). A new bridge follows the README's pattern and gets a row in `Library.lua`.
 

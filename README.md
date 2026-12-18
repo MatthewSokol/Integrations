@@ -1,6 +1,6 @@
 # Integrations
 
-One window for your **bridge** addons, the small addons that connect two others (titled `Bridge: A<>B`), plus bridges recommended for the addons you already have. For **WoW Forever**.
+One window for your **bridge** addons, the small addons that connect two others (titled `Integration: A + B`), plus bridges recommended for the addons you already have. For **WoW Forever**.
 
 **Take the tour:** type `/intg demo` in game. It walks through every feature with made-up addons, step by step, and saves nothing.
 
@@ -33,12 +33,12 @@ There's also a key binding (Key Bindings > AddOns > Integrations), the AddOns co
 
 ## For bridge authors: the pattern
 
-Integrations finds any installed addon whose title starts with `Bridge: `. To get the most out of it:
+Integrations finds any installed addon whose title starts with `Integration: ` (or the older `Bridge: `). To get the most out of it:
 
-1. **Title:** `## Title: Bridge: A<>B`, with the two addons' names. The folder is `Bridge_A_B`, since folder names can't hold `<`, `>` or `:`.
+1. **Title:** `## Title: Integration: A + B`, with the two addons' names as their own pages spell them. Use the same name on CurseForge. The folder is `Bridge_A_B`, since folder names can't hold `:`, and plain letters keep the folder easy to type.
 2. **Name the two addons:** `## X-Bridge: <folder of A>, <folder of B>`. Integrations then shows each one's state next to the bridge.
 3. **Your command:** `## X-Bridge-Command: /yourcmd`. It's used for a fallback settings button.
-4. **An Options page named after the title:** register a canvas page in Esc > Options > AddOns at `PLAYER_LOGIN`, with `name` equal to the title (`Bridge: A<>B`). Integrations shows that page on the bridge's tab, borrowing it only while the tab is open.
+4. **An Options page named after the title:** register a canvas page in Esc > Options > AddOns at `PLAYER_LOGIN`, with `name` equal to the title (`Integration: A + B`). Integrations shows that page on the bridge's tab, borrowing it only while the tab is open.
 5. **`/yourcmd settings` and `/yourcmd options`:** when Integrations is loaded, call `Integrations.Open("<your folder>")`; otherwise open your Options page.
 
 To have a bridge recommended to players who have only one or both of its addons, open an issue or a pull request that adds it to `Integrations/Library.lua`. A library bridge must be on CurseForge, and so must both addons it connects.
