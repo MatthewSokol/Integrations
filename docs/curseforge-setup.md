@@ -30,7 +30,17 @@ Output: 1024x1024 PNG with an alpha channel, square, no drop shadow outside the 
 
 Done: `Integrations/Icon.tga` (64x64) and `docs/icon.png` (400x400) come from `docs/icon-source.png`.
 
-## 3 Later
+## 3 Screenshots
 
-- 3.1 The two bridges need CurseForge projects too, so Integrations can link players to them (their Get buttons show a CurseForge search until then).
-- 3.2 Screenshots: after the first in-game test, from `/intg demo shots`.
+Four images from `/intg demo shots` (made-up addons and bridges, no DEMO marker), each with its caption as the CurseForge image title.
+
+| Id | Shot | Caption |
+| --- | --- | --- |
+| 3.1 | Overview tab: bridges with their status and the addons each one connects | Every bridge you have, and whether both its addons are on. |
+| 3.2 | Recommended tab: Ready to connect and Worth exploring | Bridges for addons you already have, and pairings worth a look. |
+| 3.3 | A bridge's settings on its own tab | Each bridge's settings on its own tab, in one window. |
+| 3.4 | The link popup with a CurseForge address selected | One Ctrl+C to copy where to get it. |
+
+## 4 Later
+
+- 4.1 The two bridges need CurseForge projects too, so Integrations can link players to them (their Get buttons show a CurseForge search until then). Each bridge repo has its own `docs/curseforge-setup.md`.
