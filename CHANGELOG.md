@@ -1,0 +1,13 @@
+# Changelog
+
+All notable changes to Integrations. Versions follow [SemVer](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- **One window for your bridges:** every bridge addon you have (titled "Bridge: A<>B"), the two addons it connects, and a tab with each loaded bridge's own settings. Open it with `/intg`, a key binding, the AddOns compartment button or Esc > Options > AddOns.
+- **Recommended:** bridges from Integrations' library for the addons you have. Ready to connect: you have both addons. Worth exploring: you have one, so try the other addon with the bridge. Get buttons show the CurseForge link to copy.
+- **Login tip:** once per bridge, a chat line when you have both addons it connects (a setting, on by default).
+- **Demo tour:** `/intg demo` walks through every feature with made-up addons; nothing is saved.
+- **Welcome and What's new:** a popup after install and after each update.
