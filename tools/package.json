@@ -1,0 +1,8 @@
+{
+  "name": "integrations-tools",
+  "private": true,
+  "description": "Offline checks for Integrations: Lua block balance and a stubbed-WoW smoke test",
+  "dependencies": {
+    "fengari": "0.1.4"
+  }
+}
