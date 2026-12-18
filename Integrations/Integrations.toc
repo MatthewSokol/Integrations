@@ -1,0 +1,22 @@
+## Interface: 16001
+## Title: Integrations
+## Notes: One window for your bridge addons, each with its settings on its own tab, plus bridges recommended for the addons you have.
+## Author: ViperXpyro
+## Version: @project-version@
+## OptionalDeps: !Mechanic
+## SavedVariables: IntegrationsDB
+## IconTexture: Interface\AddOns\Integrations\Icon
+## AddonCompartmentFunc: Integrations_OnAddonCompartmentClick
+## Category: Miscellaneous
+## X-License: MIT
+
+Core.lua
+Library.lua
+UI.lua
+Recommended.lua
+Commands.lua
+WhatsNew.lua
+Demo.lua
+#@do-not-package@
+DemoShots.lua
+#@end-do-not-package@

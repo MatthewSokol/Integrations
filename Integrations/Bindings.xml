@@ -1,0 +1,6 @@
+<Bindings>
+  <!-- Esc > Options > Key Bindings > AddOns > Integrations. The client loads this file by its name. -->
+  <Binding name="INTEGRATIONS_TOGGLE" header="INTEGRATIONS" category="ADDONS">
+    Integrations.Open()
+  </Binding>
+</Bindings>
