@@ -51,3 +51,18 @@ To have a bridge recommended to players who have only one or both of its addons,
 ## Feature status
 
 All features are new in 0.1.0 and waiting for their first in-game test.
+
+<!-- feature-status:start -->
+## Feature status
+
+### In development
+
+Done, not released yet.
+
+- **One window for your bridges:** every bridge addon you have (titled "Integration: A + B"), the two addons it connects, and a tab with each loaded bridge's own settings. Open it with `/intg`, a key binding, the AddOns compartment button or Esc > Options > AddOns.
+- **Recommended:** bridges from Integrations' library for the addons you have. Ready to connect: you have both addons. Worth exploring: you have one, so try the other addon with the bridge. Get buttons show the CurseForge link to copy.
+- **Login tip:** once per bridge, a chat line when you have both addons it connects (a setting, on by default).
+- **Demo tour:** `/intg demo` walks through every feature with made-up addons; nothing is saved.
+- **Welcome and What's new:** a popup after install and after each update.
+
+<!-- feature-status:end -->
