@@ -4,6 +4,8 @@ One window for your **bridge** addons, the small addons that connect two others 
 
 **Take the tour:** type `/intg demo` in game. It walks through every feature with made-up addons, step by step, and saves nothing.
 
+![The Overview: every bridge you have, the two addons it connects, and whether they are loaded](docs/screenshots/overview.png)
+
 ## Features
 
 - **Your bridges in one place.** The Overview lists every bridge you have, the two addons each one connects and whether they're loaded, and its version.
@@ -14,6 +16,8 @@ One window for your **bridge** addons, the small addons that connect two others 
   The game can't open web pages, so each **Get** button shows the addon's CurseForge address, selected, ready for Ctrl+C.
 - **A login tip,** once per bridge, when you have both addons it connects (a setting, on by default).
 - **Chat logging:** Off (the default), Basic or Verbose, from the Overview or `/intg log`.
+
+![Recommended: bridges ready to connect, and addons worth exploring with the bridge that joins them](docs/screenshots/recommended.png)
 
 ## Commands
 
@@ -47,10 +51,6 @@ To have a bridge recommended to players who have only one or both of its addons,
 
 - Addon managers list what you have installed; none suggest what pairs with it. Integrations does, for bridges.
 - It never changes another addon: it reads what's installed and borrows a bridge's own Options page.
-
-## Feature status
-
-All features are new in 0.1.0 and waiting for their first in-game test.
 
 <!-- feature-status:start -->
 ## Feature status
