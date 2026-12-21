@@ -29,3 +29,4 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 - [ ] 3.1 After a full game restart with LagLens on, open `/intg`, then type `/laglens api`: Integrations is listed with a scan count and addons, bridges, loaded, scanMs (a few ms at most) and scanAgeS; no Lua errors [beta] [P2]
 - [ ] 3.2 LagLens saved data shows no performance issue from Integrations over a few days of play (`cpu.top`, watch snapshots, `watchLog.Integrations`) `auto validated · after a few days of play` [release] [P2]
+- [ ] 3.3 `/intg demo` off; with the Skillet bridge disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (not a search) [release] [P2]
