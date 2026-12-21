@@ -31,3 +31,8 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 3.2 With Integration: AltStable + SkillUp Forever and Integration: AltStable + What's Training? disabled at the character screen (AltStable on), Recommended > Worth exploring lists both, each with its one-line description [backlog] [P2]
 - [ ] 3.3 With Integration: AltStable + What's Training? disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-altstable-whats-training (not a search) [backlog] [P2]
 - [ ] 3.4 With Integration: AltStable + SkillUp Forever disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-altstable-skillup-forever (not a search) [backlog] [P2]
+
+## 4 LagLens reports (PR #3)
+
+- [ ] 4.1 After a full game restart with LagLens on, open `/intg`, then type `/laglens api`: Integrations is listed with a scan count and addons, bridges, loaded, scanMs (a few ms at most) and scanAgeS; no Lua errors [beta] [P2]
+- [ ] 4.2 LagLens saved data shows no performance issue from Integrations over a few days of play (`cpu.top`, watch snapshots, `watchLog.Integrations`) `auto validated · after a few days of play` [release] [P2]
