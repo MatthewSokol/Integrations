@@ -4,6 +4,10 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+### Changed
+
+- **1.0.0, the first release:** the features of 0.1.0, with screenshots and the full description on CurseForge.
+
 ## [0.1.0] - 2026-12-19
 
 ### Added
