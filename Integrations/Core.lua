@@ -179,8 +179,13 @@ local function Enrich(b)
   return b
 end
 
+-- The last real scan, for LagLens (LagLensReports.lua): read there, never rescanned.
+ns.scan = { addons = 0, bridges = 0, loaded = 0, ms = 0, at = 0 }
+local Now = GetTimePreciseSec
+
 function IG.Bridges()
   if ns.demo then return ns.demo.Bridges() end
+  local t0 = Now and Now()
   local list, byFolder = {}, {}
   for _, k in ipairs(ns.LIBRARY) do
     local b = { folder = k.folder, title = k.title, short = ns.Short(k.title) or k.title, cmd = k.cmd, url = k.url,
@@ -201,6 +206,11 @@ function IG.Bridges()
     end
   end
   for _, b in ipairs(list) do Enrich(b) end
+  local sc, loaded = ns.scan, 0
+  for _, b in ipairs(list) do if b.loaded then loaded = loaded + 1 end end
+  sc.addons, sc.bridges, sc.loaded = GetNumAddOns and GetNumAddOns() or 0, #list, loaded
+  if t0 then sc.ms, sc.at = (Now() - t0) * 1000, GetTime() end
+  if ns.LagCount then ns.LagCount("scan") end
   return list
 end
 
