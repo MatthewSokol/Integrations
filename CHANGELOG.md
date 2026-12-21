@@ -8,6 +8,10 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 - **LagLens reports:** with LagLens installed, Integrations counts each scan of your installed addons and reports what the last one found and how long it took (`/laglens api`).
 
+### Changed
+
+- **Skillet bridge link:** its Get button now shows the address of Integration: Skillet + SkillUp Forever on CurseForge.
+
 ## [1.0.0] - 2026-12-21
 
 ### Changed
