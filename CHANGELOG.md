@@ -4,6 +4,10 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+### Added
+
+- **LagLens reports:** with LagLens installed, Integrations counts each scan of your installed addons and reports what the last one found and how long it took (`/laglens api`).
+
 ## [1.0.3] - 2026-12-30
 
 ### Changed
