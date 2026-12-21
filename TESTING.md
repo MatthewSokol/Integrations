@@ -11,8 +11,8 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 ## 2 First version: hub, recommendations, tour (0.1.0) · 0 / 14
 
 - [ ] 2.1 After a full game restart, the Welcome popup shows once; Take the tour starts the tour, and it doesn't show again after `/reload` [release] [P2]
-- [ ] 2.2 `/intg` opens the window: Overview lists both bridges, each with "connects A (loaded) and B (loaded)", status and version, and no Lua errors [beta] [P1]
-- [ ] 2.3 The AltStable + Talents Forever tab shows the bridge's own settings (chat logging dropdown, status lines); switching to another tab and back still shows it [beta] [P1]
+- [x] 2.2 `/intg` opens the window: Overview lists both bridges, each with "connects A (loaded) and B (loaded)", status and version, and no Lua errors [beta] [P1]
+- [x] 2.3 The AltStable + Talents Forever tab shows the bridge's own settings (chat logging dropdown, status lines); switching to another tab and back still shows it [beta] [P1]
 - [ ] 2.4 The Skillet + SkillUp Forever tab shows its settings, including the "Also select recipes in Blizzard's window" checkbox, and ticking it there sticks in Esc > Options > AddOns [release] [P2]
 - [ ] 2.5 After closing the window, Esc > Options > AddOns > each bridge still shows its page normally [release] [P2]
 - [ ] 2.6 `/astf settings` and `/sksf settings` open the Integrations window on that bridge's tab [release] [P2]
