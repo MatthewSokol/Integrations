@@ -23,7 +23,8 @@ ns.LIBRARY = {
     mods = { "AltStable", "TalentsForever" }, cmd = "/astf", url = nil,
     about = "Shows each alt's Talents Forever plan in AltStable: on plan or not, the next talent, and a click to open the plan." },
   { folder = "Bridge_Skillet_SkillUpForever", title = "Integration: Skillet + SkillUp Forever",
-    mods = { "Skillet", "SkillUpForever" }, cmd = "/sksf", url = nil,
+    mods = { "Skillet", "SkillUpForever" }, cmd = "/sksf",
+    url = "https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever",
     about = "Keeps you in Skillet while using SkillUp Forever: its route and shopping list as Skillet tabs." },
 }
 
