@@ -4,6 +4,8 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+## [1.0.3] - 2026-12-30
+
 ### Changed
 
 - **SkillUp Forever bridge link:** its Get button now shows the address of Integration: AltStable + SkillUp Forever on CurseForge.
