@@ -6,6 +6,7 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ### Changed
 
+- **New in the library:** Integration: AltStable + SkillUp Forever, recommended when you have AltStable or SkillUp Forever.
 - **Skillet bridge link:** its Get button now shows the address of Integration: Skillet + SkillUp Forever on CurseForge.
 
 ## [1.0.0] - 2026-12-21

@@ -26,6 +26,9 @@ ns.LIBRARY = {
     mods = { "Skillet", "SkillUpForever" }, cmd = "/sksf",
     url = "https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever",
     about = "Keeps you in Skillet while using SkillUp Forever: its route and shopping list as Skillet tabs." },
+  { folder = "Bridge_AltStable_SkillUpForever", title = "Integration: AltStable + SkillUp Forever",
+    mods = { "AltStable", "SkillUpForever" }, cmd = "/assu", url = nil,
+    about = "SkillUp Forever's leveling advice for every alt, in AltStable: each character's route, its chance of a skill-up, and what a trainer teaches it now." },
 }
 
 -- The library mod one of whose folders this is, or nil.

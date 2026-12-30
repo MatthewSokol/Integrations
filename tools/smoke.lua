@@ -171,8 +171,12 @@ ok(IntegrationsDB.seen.Bridge_AltStable_TalentsForever.version == "v0.2.0", "rem
 
 local ready, explore = ns.Recommendations()
 ok(#ready == 0, "nothing ready: the AltStable bridge is already installed")
-ok(#explore == 1 and explore[1].bridge == sk or explore[1].bridge.folder == "Bridge_Skillet_SkillUpForever", "explore: the Skillet bridge")
-ok(explore[1].need[1].name == "SkillUp Forever" and explore[1].have[1].name == "Skillet", "explore recommends SkillUp Forever with the bridge")
+local exByFolder = {}
+for _, e in ipairs(explore) do exByFolder[e.bridge.folder] = e end
+local exSk, exAs = exByFolder.Bridge_Skillet_SkillUpForever, exByFolder.Bridge_AltStable_SkillUpForever
+ok(#explore == 2 and exSk and exAs, "explore: the Skillet bridge and the AltStable + SkillUp Forever bridge")
+ok(exSk.need[1].name == "SkillUp Forever" and exSk.have[1].name == "Skillet", "explore recommends SkillUp Forever with the bridge")
+ok(exAs.need[1].name == "SkillUp Forever" and exAs.have[1].name == "AltStable", "explore: AltStable you have, SkillUp Forever to try")
 hidden.Bridge_AltStable_TalentsForever = true
 ready = ns.Recommendations()
 ok(#ready == 1 and ready[1].bridge.folder == "Bridge_AltStable_TalentsForever", "ready: both addons, no bridge")
@@ -188,16 +192,19 @@ hidden.Bridge_AltStable_TalentsForever = nil
 SlashCmdList.INTEGRATIONS("")
 local win = IntegrationsFrame
 ok(win and win:IsShown() and ns.ShownPage() == "overview", "/intg opens the window on the Overview")
-ok(ns.overview.recs:GetText():find("0 ready to connect, 1 worth exploring"), "Overview counts recommendations")
+ok(ns.overview.recs:GetText():find("0 ready to connect, 2 worth exploring"), "Overview counts recommendations")
 SlashCmdList.INTEGRATIONS("bridge_altstable_talentsforever")
 ok(page:IsShown() and page:GetParent() ~= nil and page:GetParent() ~= UIParent, "bridge tab shows its Options page in the window")
 SlashCmdList.INTEGRATIONS("recommended")
 ok(ns.ShownPage() == "recommended" and page:GetParent() == nil and not page:IsShown(), "switching tabs gives the page back")
 local shownBlocks = 0
 for _, b in ipairs(ns.recommended.blocks) do if b:IsShown() then shownBlocks = shownBlocks + 1 end end
-ok(shownBlocks == 2, "Recommended: an empty Ready note and one Worth exploring block")
-local blk = ns.recommended.blocks[2]
-ok(blk.head:GetText():find("You have Skillet: try SkillUp Forever, with Integration: Skillet %+ SkillUp Forever"), "Worth exploring headline names the addon and the bridge")
+ok(shownBlocks == 3, "Recommended: an empty Ready note and two Worth exploring blocks")
+local blk
+for _, b in ipairs(ns.recommended.blocks) do
+  if b:IsShown() and b.head and (b.head:GetText() or ""):find("You have Skillet: try SkillUp Forever, with Integration: Skillet %+ SkillUp Forever") then blk = b end
+end
+ok(blk, "Worth exploring headline names the addon and the bridge")
 ok(blk.get1:IsShown() and blk.get2:IsShown(), "two Get buttons: the addon and the bridge")
 blk.get1:Click()
 ok(ns.LinkPopup():IsShown() and ns.LinkPopup().box:GetText() == "https://www.curseforge.com/wow/addons/skillup-forever", "Get shows the addon's CurseForge link")
@@ -221,7 +228,7 @@ SlashCmdList.INTEGRATIONS("log basic")
 ok(IntegrationsDB.chatLog == "basic", "/intg log basic saves the choice")
 printed = {}
 SlashCmdList.INTEGRATIONS("status")
-ok(Printed("Integration: AltStable %+ Talents Forever") and Printed("1 worth exploring"), "/intg status lists bridges and recommendations")
+ok(Printed("Integration: AltStable %+ Talents Forever") and Printed("2 worth exploring"), "/intg status lists bridges and recommendations")
 
 -- The demo tour
 local before = IntegrationsDB.chatLog
