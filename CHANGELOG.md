@@ -4,6 +4,8 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-30
+
 ### Changed
 
 - **New in the library:** Integration: AltStable + SkillUp Forever and Integration: AltStable + What's Training?, recommended when you have one of the addons each connects.
