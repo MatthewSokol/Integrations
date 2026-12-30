@@ -18,6 +18,7 @@ Pipeline: `.devroutine/pipeline.json`, run with the dev-routine skill. wow-mod-d
 
 - Integrations never changes the other addons. It finds bridges' Options pages with post-hooks (`hooksecurefunc`) on `Settings.RegisterCanvasLayoutCategory` / `InterfaceOptions_AddCategory`, borrows a page only while its tab is shown, and gives it back on tab change or close, unless Esc > Options took it meanwhile. Bridges register their pages at PLAYER_LOGIN, after every addon's files have run, so the hooks are in place even though `Bridge_*` folders load first.
 - The library (`Library.lua`) holds WoW Forever addons only, with CurseForge links; the smoke test checks every row. A bridge that isn't on CurseForge yet has `url = nil`, and its Get button shows a CurseForge search instead.
+- **Every new bridge ships a release (the user's rule, 2026-12-30):** when a bridge's session reports a new integration, add it to the library (MODS for any new addon, checked against its TOC's X-Curse-Project-ID; a LIBRARY row with `url = nil` until it's published), then release Integrations as a patch: candidate, `prep`, push the `vX.Y.Z` tag, promote. Filling in a bridge's url once it's on CurseForge is another patch. Untested features on other branches stay out of these releases.
 - Recommendations come only from bridges that aren't installed. Ready: both addons installed. Exploring: one installed, recommending the other addon with the bridge.
 - No real character, guild or realm names anywhere: Integrations touches none.
 
