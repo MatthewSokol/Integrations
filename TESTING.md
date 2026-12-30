@@ -2,7 +2,7 @@
 
 A standing checklist: each unit of work adds its group under 2, so it always holds everything the next release needs tested. Every row starts with an outline id. `auto executed` rows Claude runs; `auto validated` rows a check proves; untagged rows are yours, in game. A problem written on a row is a failed test and blocks the release unless you defer it.
 
-**Waiting since the last release** (1.0.0 shipped 2026-12-21 with the rows below untested: they are the testing backlog): **1 change, 15 rows.**
+**Waiting since the last release** (1.0.0 shipped 2026-12-21 and 1.0.1 on 2026-12-30 with the rows below untested: they are the testing backlog): **1 change, 15 rows.**
 
 ## 1 Automated · 0 / 1
 
@@ -27,5 +27,6 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 
 ## 3 Library: new bridges and links (1.0.1)
 
-- [ ] 3.1 `/intg demo` off; with the Skillet bridge disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (not a search) [release] [P2]
-- [ ] 3.2 With Integration: AltStable + SkillUp Forever and Integration: AltStable + What's Training? disabled at the character screen (AltStable on), Recommended > Worth exploring lists both, each with its one-line description [release] [P2]
+- [ ] 3.1 `/intg demo` off; with the Skillet bridge disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (not a search) [backlog] [P2]
+- [ ] 3.2 With Integration: AltStable + SkillUp Forever and Integration: AltStable + What's Training? disabled at the character screen (AltStable on), Recommended > Worth exploring lists both, each with its one-line description [backlog] [P2]
+- [ ] 3.3 With Integration: AltStable + What's Training? disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-altstable-whats-training (not a search) [backlog] [P2]

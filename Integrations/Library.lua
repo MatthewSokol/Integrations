@@ -32,7 +32,8 @@ ns.LIBRARY = {
     mods = { "AltStable", "SkillUpForever" }, cmd = "/assu", url = nil,
     about = "SkillUp Forever's leveling advice for every alt, in AltStable: each character's route, its chance of a skill-up, and what a trainer teaches it now." },
   { folder = "Bridge_AltStable_WhatsTraining", title = "Integration: AltStable + What's Training?",
-    mods = { "AltStable", "WhatsTraining" }, cmd = "/aswt", url = nil,
+    mods = { "AltStable", "WhatsTraining" }, cmd = "/aswt",
+    url = "https://www.curseforge.com/wow/addons/integration-altstable-whats-training",
     about = "What every alt can train, where and for how much: class spells, weapon skills and profession recipes." },
 }
 

@@ -4,6 +4,10 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+### Changed
+
+- **What's Training? bridge link:** its Get button now shows the address of Integration: AltStable + What's Training? on CurseForge.
+
 ## [1.0.1] - 2026-12-30
 
 ### Changed
