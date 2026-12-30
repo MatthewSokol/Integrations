@@ -4,6 +4,10 @@ All notable changes to Integrations. Versions follow [SemVer](https://semver.org
 
 ## [Unreleased]
 
+### Changed
+
+- **Skillet bridge link:** its Get button now shows the address of Integration: Skillet + SkillUp Forever on CurseForge.
+
 ## [1.0.0] - 2026-12-21
 
 ### Changed
