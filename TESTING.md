@@ -24,3 +24,8 @@ A standing checklist: each unit of work adds its group under 2, so it always hol
 - [ ] 2.12 The key binding (Key Bindings > AddOns > Integrations) and the AddOns compartment button both open and close the window [backlog] [P2]
 - [ ] 2.13 Esc > Options > AddOns > Integrations has an Open Integrations button that opens the window [backlog] [P2]
 - [ ] 2.14 `/intg help` lists the commands; `/intg bogus` says "Unknown command" [backlog] [P2]
+
+## 3 Library: new bridges and links (1.0.1)
+
+- [ ] 3.1 `/intg demo` off; with the Skillet bridge disabled at the character screen, Recommended > Get the bridge shows https://www.curseforge.com/wow/addons/integration-skillet-skillup-forever (not a search) [release] [P2]
+- [ ] 3.2 With Integration: AltStable + SkillUp Forever and Integration: AltStable + What's Training? disabled at the character screen (AltStable on), Recommended > Worth exploring lists both, each with its one-line description [release] [P2]
