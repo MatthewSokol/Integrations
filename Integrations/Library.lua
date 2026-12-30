@@ -14,6 +14,8 @@ ns.MODS = {
     url = "https://www.curseforge.com/wow/addons/skillet", about = "tradeskill window" },
   SkillUpForever = { name = "SkillUp Forever", folders = { "SkillUpForever" },
     url = "https://www.curseforge.com/wow/addons/skillup-forever", about = "profession leveling guide" },
+  WhatsTraining = { name = "What's Training?", folders = { "WhatsTraining" },
+    url = "https://www.curseforge.com/wow/addons/whats-training", about = "trainer spell list" },
 }
 for key, mod in pairs(ns.MODS) do mod.key = key end
 
@@ -29,6 +31,9 @@ ns.LIBRARY = {
   { folder = "Bridge_AltStable_SkillUpForever", title = "Integration: AltStable + SkillUp Forever",
     mods = { "AltStable", "SkillUpForever" }, cmd = "/assu", url = nil,
     about = "SkillUp Forever's leveling advice for every alt, in AltStable: each character's route, its chance of a skill-up, and what a trainer teaches it now." },
+  { folder = "Bridge_AltStable_WhatsTraining", title = "Integration: AltStable + What's Training?",
+    mods = { "AltStable", "WhatsTraining" }, cmd = "/aswt", url = nil,
+    about = "What every alt can train, where and for how much: class spells, weapon skills and profession recipes." },
 }
 
 -- The library mod one of whose folders this is, or nil.

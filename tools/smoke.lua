@@ -174,7 +174,10 @@ ok(#ready == 0, "nothing ready: the AltStable bridge is already installed")
 local exByFolder = {}
 for _, e in ipairs(explore) do exByFolder[e.bridge.folder] = e end
 local exSk, exAs = exByFolder.Bridge_Skillet_SkillUpForever, exByFolder.Bridge_AltStable_SkillUpForever
-ok(#explore == 2 and exSk and exAs, "explore: the Skillet bridge and the AltStable + SkillUp Forever bridge")
+local exWt = exByFolder.Bridge_AltStable_WhatsTraining
+local nExplore = #explore -- every library bridge with one side installed (AltStable or Skillet here)
+ok(exSk and exAs and exWt, "explore: the Skillet bridge and both AltStable bridges with one side missing")
+ok(exWt.need[1].name == "What's Training?" and exWt.have[1].name == "AltStable", "explore: AltStable you have, What's Training? to try")
 ok(exSk.need[1].name == "SkillUp Forever" and exSk.have[1].name == "Skillet", "explore recommends SkillUp Forever with the bridge")
 ok(exAs.need[1].name == "SkillUp Forever" and exAs.have[1].name == "AltStable", "explore: AltStable you have, SkillUp Forever to try")
 hidden.Bridge_AltStable_TalentsForever = true
@@ -192,14 +195,14 @@ hidden.Bridge_AltStable_TalentsForever = nil
 SlashCmdList.INTEGRATIONS("")
 local win = IntegrationsFrame
 ok(win and win:IsShown() and ns.ShownPage() == "overview", "/intg opens the window on the Overview")
-ok(ns.overview.recs:GetText():find("0 ready to connect, 2 worth exploring"), "Overview counts recommendations")
+ok(ns.overview.recs:GetText():find("0 ready to connect, " .. nExplore .. " worth exploring"), "Overview counts recommendations")
 SlashCmdList.INTEGRATIONS("bridge_altstable_talentsforever")
 ok(page:IsShown() and page:GetParent() ~= nil and page:GetParent() ~= UIParent, "bridge tab shows its Options page in the window")
 SlashCmdList.INTEGRATIONS("recommended")
 ok(ns.ShownPage() == "recommended" and page:GetParent() == nil and not page:IsShown(), "switching tabs gives the page back")
 local shownBlocks = 0
 for _, b in ipairs(ns.recommended.blocks) do if b:IsShown() then shownBlocks = shownBlocks + 1 end end
-ok(shownBlocks == 3, "Recommended: an empty Ready note and two Worth exploring blocks")
+ok(shownBlocks == 1 + nExplore, "Recommended: an empty Ready note and one block per Worth exploring match")
 local blk
 for _, b in ipairs(ns.recommended.blocks) do
   if b:IsShown() and b.head and (b.head:GetText() or ""):find("You have Skillet: try SkillUp Forever, with Integration: Skillet %+ SkillUp Forever") then blk = b end
@@ -228,7 +231,7 @@ SlashCmdList.INTEGRATIONS("log basic")
 ok(IntegrationsDB.chatLog == "basic", "/intg log basic saves the choice")
 printed = {}
 SlashCmdList.INTEGRATIONS("status")
-ok(Printed("Integration: AltStable %+ Talents Forever") and Printed("2 worth exploring"), "/intg status lists bridges and recommendations")
+ok(Printed("Integration: AltStable %+ Talents Forever") and Printed(nExplore .. " worth exploring"), "/intg status lists bridges and recommendations")
 
 -- The demo tour
 local before = IntegrationsDB.chatLog
