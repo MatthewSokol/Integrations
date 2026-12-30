@@ -3,7 +3,7 @@
 ## Notes: One window for your bridge addons, each with its settings on its own tab, plus bridges recommended for the addons you have.
 ## Author: ViperXpyro
 ## Version: @project-version@
-## OptionalDeps: !Mechanic
+## OptionalDeps: !Mechanic, LagLens
 ## SavedVariables: IntegrationsDB
 ## IconTexture: Interface\AddOns\Integrations\Icon
 ## AddonCompartmentFunc: Integrations_OnAddonCompartmentClick
@@ -12,6 +12,7 @@
 ## X-License: MIT
 
 Core.lua
+LagLensReports.lua
 Library.lua
 UI.lua
 Recommended.lua
